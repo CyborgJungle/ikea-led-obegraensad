@@ -2,8 +2,8 @@
 
 #include "PluginManager.h"
 
-// Doorbell: a bell swinging ding and dong, each strike sending a ripple out
-// over the lamp. Made to be started by a home automation when the doorbell
+// Doorbell: rings pulsing out from the middle of the lamp, two at a time,
+// ding and dong. Made to be started by a home automation when the doorbell
 // rings: after the time set in the app it goes back to the mode it
 // interrupted by itself. Starting it again while it rings starts it over.
 class DoorbellPlugin : public Plugin

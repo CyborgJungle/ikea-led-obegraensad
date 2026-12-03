@@ -4,9 +4,8 @@
 #include <stdint.h>
 
 // one ring: ding, dong and a quiet moment
-constexpr unsigned long DOORBELL_CYCLE_MS = 2600;
+constexpr unsigned long DOORBELL_CYCLE_MS = 2200;
 
-// the doorbell at a moment since it started ringing: a bell swinging ding and
-// dong, every strike sending a ripple out over the lamp. One brightness per
-// LED, row by row
+// the doorbell at a moment since it started ringing: rings pulsing out from
+// the middle, two at a time, ding and dong. One brightness per LED, row by row
 void renderDoorbell(unsigned long elapsedMs, uint8_t *out);
