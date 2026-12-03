@@ -80,6 +80,7 @@ void Config::setDefaults()
   }
   legacyLavaSpeed = 0;
   countdownSeconds = 60;
+  doorbellSeconds = 30;
   scheduleHoursEnabled = false;
   scheduleFrom = "08:00";
   scheduleTo = "23:00";
@@ -114,6 +115,7 @@ void Config::load()
     }
     legacyLavaSpeed = preferences.getUShort("lavaSpeed", 0);
     countdownSeconds = constrain(preferences.getUShort("countdown", countdownSeconds), 1, COUNTDOWN_MAX_SECONDS);
+    setDoorbellSeconds(preferences.getUShort("doorbell", doorbellSeconds));
     setScheduleHours(preferences.getBool("schedHours", scheduleHoursEnabled),
                      preferences.getString("schedFrom", scheduleFrom),
                      preferences.getString("schedTo", scheduleTo));
@@ -146,6 +148,7 @@ void Config::save()
     preferences.putUShort("boardSpeed", boardSpeed);
     preferences.putBytes("modeSpeeds", modeSpeeds, sizeof(modeSpeeds));
     preferences.putUShort("countdown", countdownSeconds);
+    preferences.putUShort("doorbell", doorbellSeconds);
     preferences.putBool("schedHours", scheduleHoursEnabled);
     preferences.putString("schedFrom", scheduleFrom);
     preferences.putString("schedTo", scheduleTo);
@@ -301,6 +304,11 @@ void Config::setCountdownSeconds(int seconds)
   countdownReset++;
 }
 
+void Config::setDoorbellSeconds(int seconds)
+{
+  doorbellSeconds = constrain(seconds, 0, DOORBELL_MAX_SECONDS);
+}
+
 void Config::startCountdown()
 {
   countdownRun++;
@@ -345,6 +353,7 @@ String Config::toJson() const
     }
   }
   doc["countdownSeconds"] = countdownSeconds;
+  doc["doorbellSeconds"] = doorbellSeconds;
   doc["scheduleHoursEnabled"] = scheduleHoursEnabled;
   doc["scheduleFrom"] = scheduleFrom;
   doc["scheduleTo"] = scheduleTo;
@@ -429,6 +438,10 @@ bool Config::fromJson(const String& json)
   // duration first, so {"countdownSeconds": 30, "countdownStart": true} starts 30 s
   if (doc["countdownSeconds"].is<int>()) {
     setCountdownSeconds(doc["countdownSeconds"].as<int>());
+  }
+
+  if (doc["doorbellSeconds"].is<int>()) {
+    setDoorbellSeconds(doc["doorbellSeconds"].as<int>());
   }
 
   if (doc["scheduleHoursEnabled"].is<bool>() || doc["scheduleFrom"].is<String>() ||

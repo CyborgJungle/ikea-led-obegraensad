@@ -131,11 +131,16 @@ int PluginManager::addPlugin(Plugin *plugin)
   return plugin->getId();
 }
 
-void PluginManager::setActivePlugin(const char *pluginName)
+void PluginManager::setActivePlugin(const char *pluginName, bool announce)
 {
   PLUGIN_GUARD;
   if (activePlugin)
   {
+    // starting the same mode again (a doorbell ringing twice) keeps the one before
+    if (strcmp(activePlugin->getName(), pluginName) != 0)
+    {
+      previousPluginId = activePlugin->getId();
+    }
     activePlugin->teardown();
     activePlugin = nullptr;
   }
@@ -146,7 +151,10 @@ void PluginManager::setActivePlugin(const char *pluginName)
     {
       currentStatus = LOADING; // Prevent plugin loop from drawing during ID display
       activePlugin = plugin;
-      renderPluginId(activePlugin->getId());
+      if (announce && activePlugin->announces())
+      {
+        renderPluginId(activePlugin->getId());
+      }
       activePlugin->setup();
       currentStatus = NONE; // Allow plugin to start drawing
       break;
@@ -154,13 +162,13 @@ void PluginManager::setActivePlugin(const char *pluginName)
   }
 }
 
-void PluginManager::setActivePluginById(int pluginId)
+void PluginManager::setActivePluginById(int pluginId, bool announce)
 {
   for (Plugin *plugin : plugins)
   {
     if (plugin->getId() == pluginId)
     {
-      setActivePlugin(plugin->getName());
+      setActivePlugin(plugin->getName(), announce);
     }
   }
 }
@@ -175,8 +183,23 @@ void PluginManager::setupActivePlugin()
   }
 }
 
+void PluginManager::requestActivePlugin(int pluginId)
+{
+  requestedPluginId = pluginId;
+}
+
 void PluginManager::runActivePlugin()
 {
+  // outside the lock, like a switch from the button or the web server
+  const int requested = requestedPluginId.exchange(0);
+  if (requested > 0)
+  {
+    setActivePluginById(requested, false);
+#ifdef ENABLE_SERVER
+    sendInfo();
+#endif
+  }
+
   PLUGIN_GUARD;
   // the mode's clock runs at its speed setting, also while it is not drawing
   advanceModeClock(activePlugin ? config.getModeSpeed(activePlugin->getId())

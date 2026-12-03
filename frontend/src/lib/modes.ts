@@ -58,6 +58,7 @@ const INFO: Record<string, { label?: string; group: ModeGroup; note: string }> =
   SpaceInvaders: { label: "Invaders", group: "games", note: "Plays itself" },
   BigPong: { label: "Pong", group: "games", note: "Plays itself" },
   Tron: { group: "games", note: "Light cycles" },
+  Doorbell: { group: "connect", note: "Rings when someone is at the door" },
   DDP: { group: "connect", note: "Stream pixels, port 4048" },
   ArtNet: { label: "Art-Net", group: "connect", note: "Lighting desks, port 6454" },
 };

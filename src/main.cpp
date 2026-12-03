@@ -39,6 +39,7 @@
 #include "plugins/CometPlugin.h"
 #include "plugins/CountdownPlugin.h"
 #include "plugins/DDPPlugin.h"
+#include "plugins/DoorbellPlugin.h"
 #include "plugins/DrawPlugin.h"
 #include "plugins/FacePlugin.h"
 #include "plugins/FallingSandPlugin.h"
@@ -348,6 +349,7 @@ void baseSetup()
   pluginManager.addPlugin(new CloudsPlugin());
   pluginManager.addPlugin(new MoonPlugin());
 #endif
+  pluginManager.addPlugin(new DoorbellPlugin());
 
   Screen.clear();
   pluginManager.init();

@@ -101,6 +101,7 @@ The web app the lamp serves is redesigned from scratch, made to be added to an i
 | **Lavalamp** (mode 45) | A lava lamp: wax resting on the bottom heats up, swells and rises slowly, cools near the top and sinks back. Soft, glowing edges like Blobs, but driven by temperature instead of bouncing; one trip up and down takes about a minute. |
 | **Clouds** (mode 46) | An endless, abstract cloud texture **steered by the real sky**. Every 10 minutes the lamp fetches the newest infrared satellite image of the area around Amsterdam (Meteosat, EUMETSAT, no account needed): where it is cloudy the texture thickens, and it drifts in the direction the real clouds move. It never repeats. Works day and night. *Meteosat data © EUMETSAT.* |
 | **Moon** (mode 47) | The moon as it is now, from new through crescent, half and gibbous to full, with its dark seas. Seen from your weather location: the lit side points at the sun and the moon is tilted as it stands in your sky, turning through the night; a thin crescent shows the faint earthlight on its dark part. The phase is worked out on the lamp from the time (formulas from Meeus' *Astronomical Algorithms*, checked against NASA JPL Horizons); the city is looked up once for its coordinates (Open-Meteo). |
+| **Doorbell** (mode 48) | For when someone is at the door: a bell swings ding and dong, and every strike sends a ripple out over the lamp. Made to be started by a home automation (`PATCH /api/plugin?id=48`, see [Plugin Control](#plugin-control)); after 10 s, 30 s or a minute, set in the app, the lamp goes back to the mode it was showing by itself. Ringing again while it rings starts it over. |
 | **Text** (mode 41) | Scrolling text in three sizes, with letters, €, accents and umlauts in readable pixel fonts. |
 | **Board** (mode 42) | A menu board: text that stands still in the largest size that fits, or scrolls up line by line like a reader when it is longer. |
 | **Timer** (mode 43) | A countdown with presets from 10 s to 5 min, started from the app, digits centred on the lamp, rings rippling out when it is done. |
@@ -114,6 +115,9 @@ The web app the lamp serves is redesigned from scratch, made to be added to an i
 </p>
 <p>
   <img src="docs/mode-moon.png" width="100%" alt="Moon: a month of evenings at 21:00 seen from Rotterdam, from full through new moon and back" />
+</p>
+<p>
+  <img src="docs/mode-doorbell.png" width="100%" alt="Doorbell: the bell swinging ding and dong, ripples going out from each strike" />
 </p>
 
 The new modes are added at the end of the list, so every mode of the original keeps its number (saved start-up modes, routines and home automations keep working).
@@ -132,13 +136,13 @@ Every ambient mode has a **Speed** slider on its page, from 0.25× to 4× with 1
 
 ## All modes
 
-47 modes on an ESP32, in the groups of the app's mode picker. Modes marked *new* are added by this fork; the rest come from the original.
+48 modes on an ESP32, in the groups of the app's mode picker. Modes marked *new* are added by this fork; the rest come from the original.
 
 - **Make your own:** Draw, Animation (with an animation creator in the app), Text *new*, Board *new*, Camera *new*
 - **Time & weather:** Big Clock, Clock, Pong Clock, Ticking Clock, Weather, Moon *new*, Timer *new*
 - **Ambient** (each with a speed slider; Game of Life has its own generation time): Game of Life, Stars, Lines, Circle, Rain, Matrix Rain, Firework, Blobs, Lavalamp *new*, Clouds *new*, Spiral, Wave, Checkerboard, Radar, Bubbles, Comet, Fireflies, Meteor Shower, Scanlines, Sparkle Field, Wave Bars, Spotlight, Face, Falling Sand, Bouncing Ball, Auto Walker
 - **Games** (playing themselves): Breakout, Snake, Tetris, Flappy Bird, Space Invaders, BigPong, Tron
-- **Connect:** DDP (port 4048), Art-Net (port 6454)
+- **Connect:** Doorbell *new* (for a home automation), DDP (port 4048), Art-Net (port 6454)
 
 From the original, the firmware also keeps: drawings that persist, image rotation, switching modes with the lamp's button, playing modes in turn, dimming at set times and firmware updates over WiFi.
 
