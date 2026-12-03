@@ -1,7 +1,6 @@
 #include "PluginManager.h"
 #include "config.h"
 #include "mode_clock.h"
-#include "scheduler.h"
 #ifdef ESP32
 #include <mutex>
 
@@ -47,39 +46,6 @@ void PluginManager::init()
   std::vector<Plugin *> &allPlugins = pluginManager.getAllPlugins();
 
   activatePersistedPlugin();
-}
-
-void PluginManager::renderPluginId(int pluginId)
-{
-  if (Scheduler.isActive)
-  {
-    return;
-  }
-
-  Screen.clear();
-
-  std::vector<int> digits;
-
-  if (pluginId >= 10)
-  {
-    digits.push_back((pluginId - pluginId % 10) / 10);
-    digits.push_back(pluginId % 10);
-  }
-  else
-  {
-    digits.push_back(pluginId);
-  }
-
-  if (pluginId >= 10)
-  {
-    Screen.drawNumbers(3, 6, digits, MAX_BRIGHTNESS);
-  }
-  else
-  {
-    Screen.drawNumbers(6, 6, digits, MAX_BRIGHTNESS);
-  }
-
-  Screen.presentAndWait(800);
 }
 
 void PluginManager::activatePersistedPlugin()
@@ -144,9 +110,10 @@ void PluginManager::setActivePlugin(const char *pluginName)
   {
     if (strcmp(plugin->getName(), pluginName) == 0)
     {
-      currentStatus = LOADING; // Prevent plugin loop from drawing during ID display
+      currentStatus = LOADING; // Prevent plugin loop from drawing during setup
       activePlugin = plugin;
-      renderPluginId(activePlugin->getId());
+      // starts at once on an empty screen, without showing the mode's number
+      Screen.clear();
       activePlugin->setup();
       currentStatus = NONE; // Allow plugin to start drawing
       break;
@@ -170,7 +137,7 @@ void PluginManager::setupActivePlugin()
   PLUGIN_GUARD;
   if (activePlugin)
   {
-    renderPluginId(activePlugin->getId());
+    Screen.clear();
     activePlugin->setup();
   }
 }

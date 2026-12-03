@@ -129,6 +129,7 @@ Every ambient mode has a **Speed** slider on its page, from 0.25× to 4× with 1
 ### Other changes
 
 - **Readable pixel fonts** (Spleen, X11, m5x7) for text on the lamp.
+- **Modes start at once**, without showing their number on the lamp first.
 - **An HTTPS server** for the camera page, with its own certificate authority that a phone installs once.
 - **Stability:** fixes for a task watchdog reset, the camera server's memory use, and brownouts when many LEDs are bright at once.
 - **Firmware updates over WiFi** reworked: the original's update web page (ElegantOTA) is replaced by a password-protected upload from PlatformIO, checked before the lamp switches to it (see [OTA Updates](#ota-updates)).
