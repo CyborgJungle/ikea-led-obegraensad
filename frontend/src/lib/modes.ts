@@ -34,6 +34,7 @@ const INFO: Record<string, { label?: string; group: ModeGroup; note: string }> =
   Blobs: { group: "ambient", note: "Morphing blobs" },
   Lavalamp: { group: "ambient", note: "Slow rising wax" },
   Clouds: { group: "ambient", note: "Steered by the live sky" },
+  Doorbell: { group: "ambient", note: "Rings pulsing out" },
   Spiral: { group: "ambient", note: "Spinning" },
   Wave: { group: "ambient", note: "Sine wave" },
   Checkerboard: { label: "Checker", group: "ambient", note: "Pattern" },
@@ -58,7 +59,6 @@ const INFO: Record<string, { label?: string; group: ModeGroup; note: string }> =
   SpaceInvaders: { label: "Invaders", group: "games", note: "Plays itself" },
   BigPong: { label: "Pong", group: "games", note: "Plays itself" },
   Tron: { group: "games", note: "Light cycles" },
-  Doorbell: { group: "connect", note: "Rings when someone is at the door" },
   DDP: { group: "connect", note: "Stream pixels, port 4048" },
   ArtNet: { label: "Art-Net", group: "connect", note: "Lighting desks, port 6454" },
 };

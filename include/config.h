@@ -41,8 +41,6 @@ private:
   String scheduleTo;
   // bumped on a new duration or a reset: the countdown shows it and waits
   volatile uint32_t countdownReset;
-  // how long Doorbell rings before the lamp goes back, 0: until changed
-  uint16_t doorbellSeconds;
   bool initialized;
 
 public:
@@ -75,7 +73,6 @@ public:
   uint16_t getCountdownSeconds() const { return countdownSeconds; }
   uint32_t getCountdownRun() const { return countdownRun; }
   uint32_t getCountdownReset() const { return countdownReset; }
-  uint16_t getDoorbellSeconds() const { return doorbellSeconds; }
   bool getScheduleHoursEnabled() const { return scheduleHoursEnabled; }
   String getScheduleFrom() const { return scheduleFrom; }
   String getScheduleTo() const { return scheduleTo; }
@@ -98,7 +95,6 @@ public:
   void setCountdownSeconds(int seconds);
   void startCountdown();
   void resetCountdown();
-  void setDoorbellSeconds(int seconds);
   void setScheduleHours(bool enabled, const String& from, const String& to);
 
   static constexpr size_t SCROLL_TEXT_MAX_LENGTH = 200;
@@ -111,7 +107,6 @@ public:
   static constexpr uint16_t MODE_SPEED_DEFAULT = 100;
   static constexpr int MODE_SPEED_SLOTS = 64; // plugin ids below this
   static constexpr uint16_t COUNTDOWN_MAX_SECONDS = 5999; // 99:59
-  static constexpr uint16_t DOORBELL_MAX_SECONDS = 600;
   
   // Export to JSON
   String toJson() const;

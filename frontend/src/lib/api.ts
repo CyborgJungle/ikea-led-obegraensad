@@ -19,9 +19,6 @@ export interface DeviceConfig {
   // missing on firmware from before it
   modeSpeed?: Record<string, number>;
   countdownSeconds: number;
-  // how long Doorbell rings before the lamp goes back, 0: until changed;
-  // missing on firmware from before it
-  doorbellSeconds?: number;
   scheduleHoursEnabled: boolean;
   scheduleFrom: string;
   scheduleTo: string;

@@ -1,7 +1,7 @@
 import { type Component, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 
 import { Icon } from "../components/icons";
-import { Section, Segmented, Slider } from "../components/ui";
+import { Section, Slider } from "../components/ui";
 import { useStore } from "../contexts/store";
 import { useToast } from "../contexts/toast";
 import { cameraUrl, certificateUrl, getConfig, getInfo, saveConfig } from "../lib/api";
@@ -153,58 +153,6 @@ export const MoonPanel: Component<PanelProps> = () => {
         {city() || "the weather location in Settings"}: the lit side points at the sun and the moon
         is tilted as it stands in that sky, turning through the night.
       </p>
-    </>
-  );
-};
-
-// Doorbell: how long it rings, and the call a home automation makes to ring it
-export const DoorbellPanel: Component<PanelProps> = (props) => {
-  const { toast } = useToast();
-  const ip = useLampIp();
-  const [seconds, setSeconds] = createSignal(30);
-  onMount(async () => {
-    try {
-      setSeconds((await getConfig()).doorbellSeconds ?? 30);
-    } catch {
-      // keeps the default
-    }
-  });
-  const choose = async (value: number) => {
-    setSeconds(value);
-    try {
-      await saveConfig({ doorbellSeconds: value });
-    } catch {
-      toast("Could not reach the lamp", 2000);
-    }
-  };
-  return (
-    <>
-      <Section title="Rings for">
-        <Segmented
-          label="How long it rings"
-          value={seconds()}
-          onChange={choose}
-          options={[
-            { value: 10, label: "10 s" },
-            { value: 30, label: "30 s" },
-            { value: 60, label: "1 min" },
-            { value: 0, label: "Always" },
-          ]}
-        />
-      </Section>
-      <p class="m-0 text-[13px] text-muted">
-        {seconds() === 0
-          ? "It keeps ringing until you pick another mode."
-          : "Then the lamp goes back to the mode it was showing."}{" "}
-        To ring it when someone is at the door, let your home automation call:
-      </p>
-      {/* a tap selects all of it, to copy into the automation */}
-      <section class="card flex flex-col gap-1 py-3">
-        <span class="label">PATCH</span>
-        <span class="font-mono text-[13px] break-all select-all">
-          http://{ip()}/api/plugin?id={props.plugin.id}
-        </span>
-      </section>
     </>
   );
 };
